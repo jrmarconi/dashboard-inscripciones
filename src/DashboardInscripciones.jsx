@@ -87,7 +87,7 @@ CFP N° 1 - Río Cuarto - 1993 - 03-TN;ENERGÍA;Electricista en Inmuebles;Trayec
 CFP N° 1 - Río Cuarto - 1993 - 04-TN;ENERGÍA;Montador/a electricista domiciliario;Trayecto;TRUE;Circuitos Eléctricos y Mediciones;Noche;8/03/2027;7/04/2027;Lunes: 18:55:00 - 22:10:00 | Martes: 18:55:00 - 22:10:00 | Miercoles: 18:55:00 - 22:10:00 | Jueves: 18:55:00 - 22:10:00 | Viernes: 18:55:00 - 22:10:00;ALVAREZ FERNANDEZ, RICARDO JOSE
 CFP N° 1 - Río Cuarto - 1993 - 04-TN;ENERGÍA;Montador/a electricista domiciliario;Trayecto;FALSE;Montaje de Canalizaciones y Tableros Eléctricos;Noche;8/04/2027;19/05/2027;Lunes: 18:55:00 - 22:10:00 | Martes: 18:55:00 - 22:10:00 | Miercoles: 18:55:00 - 22:10:00 | Jueves: 18:55:00 - 22:10:00 | Viernes: 18:55:00 - 22:10:00;ALVAREZ FERNANDEZ, RICARDO JOSE
 CFP N° 1 - Río Cuarto - 1993 - 04-TN;ENERGÍA;Montador/a electricista domiciliario;Trayecto;FALSE;Montaje de Líneas y Circuitos Eléctricos de Baja Tensión;Noche;20/05/2027;16/06/2027;Lunes: 18:55:00 - 22:10:00 | Martes: 18:55:00 - 22:10:00 | Miercoles: 18:55:00 - 22:10:00 | Jueves: 18:55:00 - 22:10:00 | Viernes: 18:55:00 - 22:10:00;ALVAREZ FERNANDEZ, RICARDO JOSE
-CFP N° 1 - Río Cuarto - 1993 - 02-TN;MECÁNICA;Mecánico/a de Sistemas de encendido y alimentación (2026);Trayecto;TRUE;Mediciones y diagnóstico eléctrico-electrónico;Noche;9/03/2027;14/04/2027;Martes: 18:50:00 - 22:10:00 | Miercoles: 18:50:00 - 22:10:00 | Jueves: 18:50:00 - 22:10:00 | Viernes: 18:50:00 - 22:10:00;PICCOLO, DIEGO SEBASTIAN
+CFP N° 1 - Río Cuarto - 1993 - 02-TN;MECÁNICA;Mecánico/a de Sistemas de encendido y alimentación ();Trayecto;TRUE;Mediciones y diagnóstico eléctrico-electrónico;Noche;9/03/2027;14/04/2027;Martes: 18:50:00 - 22:10:00 | Miercoles: 18:50:00 - 22:10:00 | Jueves: 18:50:00 - 22:10:00 | Viernes: 18:50:00 - 22:10:00;PICCOLO, DIEGO SEBASTIAN
 CFP N° 1 - Río Cuarto - 1993 - 02-TN;MECÁNICA;Mecánico/a de Sistemas de encendido y alimentación (2026);Trayecto;FALSE;Sistema de inyección nafta;Noche;15/04/2027;15/07/2027;Martes: 18:50:00 - 22:10:00 | Miercoles: 18:50:00 - 22:10:00 | Jueves: 18:50:00 - 22:10:00 | Viernes: 18:50:00 - 22:10:00;PICCOLO, DIEGO SEBASTIAN
 CFP N° 1 - Río Cuarto - 1993 - 02-TN;ADMINISTRACIÓN;AUXILIAR CONTABLE;Curso;TRUE;AUXILIAR CONTABLE;Noche;9/03/2027;15/07/2027;Martes: 18:50:00 - 22:10:00 | Jueves: 18:50:00 - 22:10:00;IBARRA, CALISTO
 CFP N° 1 - Río Cuarto - 1993 - 01-TN;ADMINISTRACIÓN;LIQUIDACIÓN DE SUELDOS Y JORNALES;Curso;TRUE;LIQUIDACIÓN DE SUELDOS Y JORNALES;Noche;8/03/2027;12/07/2027;Lunes: 18:50:00 - 22:10:00 | Miercoles: 18:50:00 - 22:10:00;IBARRA, CALISTO
@@ -815,7 +815,7 @@ export default function DashboardInscripciones() {
         <div>
           <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
             <Users className="w-8 h-8 text-blue-600 print:hidden" />
-            <span><span className="text-blue-600 print:text-black">CFP N°1 -</span> Inscripciones 2°C - 2026</span>
+            <span><span className="text-blue-600 print:text-black">CFP N°1 -</span> Inscripciones 1°C - 2027</span>
           </h1>
           <div className="text-slate-500 mt-2 print:hidden flex items-center gap-3 flex-wrap">
             <span>Análisis Demográfico y de Ofertas</span>
