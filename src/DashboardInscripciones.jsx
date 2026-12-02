@@ -130,8 +130,8 @@ CFP N° 1-Av PEDRO DE MENDOZA 1777-01;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALS
 CFP N° 1-Av PEDRO DE MENDOZA 1777-01;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Cámara y Parámetros de Toma y Exposición;Noche;30/03/2027;27/09/2027;Lunes: 19:00:00 - 22:10:00 | Martes: 19:00:00 - 22:10:00;MORALES, FRANCO OSCAR
 CFP N° 1-Av PEDRO DE MENDOZA 1777-02;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Composición;Noche;10/05/2027;20/09/2027;Lunes: 19:00:00 - 22:10:00;AGUSTI, JUAN
 CFP N° 1-Av PEDRO DE MENDOZA 1777-02;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Cámara y Parámetros de Toma y Exposición;Noche;30/03/2027;21/09/2027;Martes: 19:00:00 - 22:10:00 | Jueves: 19:00:00 - 22:10:00;Vignale, Leonardo Fabian
-CFP N° 1-Av PEDRO DE MENDOZA 1777-03;IMAGEN / RONIDO;Fotógrafo/a;Trayecto;FALSE;Iluminación Fotográfica;Noche;30/03/2027;7/12/2027;Martes: 19:00:00 - 22:10:00;GENISE, Maria Eva
-CFP N° 1-Av PEDRO DE MENDOZA 1777-03;IMAGEN / RONIDO;Fotógrafo/a;Trayecto;FALSE;Realización Fotográfica;Noche;8/04/2027;11/11/2027;Jueves: 19:00:00 - 21:35:00 | Viernes: 19:00:00 - 21:35:00;SANTITI, CAYETANO`;
+CFP N° 1-Av PEDRO DE MENDOZA 1777-03;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Iluminación Fotográfica;Noche;30/03/2027;7/12/2027;Martes: 19:00:00 - 22:10:00;GENISE, Maria Eva
+CFP N° 1-Av PEDRO DE MENDOZA 1777-03;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Realización Fotográfica;Noche;8/04/2027;11/11/2027;Jueves: 19:00:00 - 21:35:00 | Viernes: 19:00:00 - 21:35:00;SANTITI, CAYETANO`;
 
 // ==============================================================================
 // 2. BASE DE INSCRIPCIONES PREDEFINIDA
