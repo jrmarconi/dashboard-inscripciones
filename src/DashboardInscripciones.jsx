@@ -245,7 +245,7 @@ const inferGender = (fullName) => {
 
 const COLORS = {
   TM: '#F59E0B', TT: '#F97316', TN: '#4F46E5', Unknown: '#9CA3AF',
-  Aceptada: '#10B981', Pendiente: '#F59E0B', Rechazada: '#EF4444',
+  Aceptada: '#10B981', Pendiente: '#F59E0B', Baja: '#EF4444',
   Femenino: '#EC4899', Masculino: '#3B82F6'
 };
 
@@ -257,7 +257,7 @@ const Badge = ({ children, type }) => {
   let classes = "px-2 py-1 rounded-full text-xs font-semibold whitespace-nowrap ";
   switch (type) {
     case 'Aceptada': classes += "bg-green-100 text-green-800 print:bg-transparent print:border print:border-green-600 print:text-green-800"; break;
-    case 'Rechazada': classes += "bg-red-100 text-red-800 print:bg-transparent print:border print:border-red-600 print:text-red-800"; break;
+    case 'Baja': classes += "bg-red-100 text-red-800 print:bg-transparent print:border print:border-red-600 print:text-red-800"; break;
     case 'Pendiente': classes += "bg-yellow-100 text-yellow-800 print:bg-transparent print:border print:border-yellow-600 print:text-yellow-800"; break;
     case 'TM': classes += "bg-amber-100 text-amber-800 border border-amber-200 print:bg-transparent print:border-amber-600"; break;
     case 'TT': classes += "bg-orange-100 text-orange-800 border border-orange-200 print:bg-transparent print:border-orange-600"; break;
@@ -702,7 +702,7 @@ export default function DashboardInscripciones() {
   const stats = useMemo(() => {
     let totalIniciales = 0;
     const porTurno = { TM: 0, TT: 0, TN: 0, Desconocido: 0 };
-    const porEstado = { Aceptada: 0, Pendiente: 0, Rechazada: 0 };
+    const porEstado = { Aceptada: 0, Pendiente: 0, Baja: 0 };
     const porGenero = { Femenino: 0, Masculino: 0, Desconocido: 0 };
     const porActividad = {};
     const porPropuesta = {};
@@ -755,7 +755,7 @@ export default function DashboardInscripciones() {
       chartDataEstado: [
         { name: 'Aceptada', value: porEstado.Aceptada, color: COLORS.Aceptada }, 
         { name: 'Pendiente', value: porEstado.Pendiente, color: COLORS.Pendiente }, 
-        { name: 'Rechazada', value: porEstado.Rechazada, color: COLORS.Rechazada }
+        { name: 'Baja', value: porEstado.Baja, color: COLORS.Baja }
       ].filter(d => d.value > 0),
       chartDataGenero: [
         { name: 'Femenino', value: porGenero.Femenino, key: 'Femenino' }, 
