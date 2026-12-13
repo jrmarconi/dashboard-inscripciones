@@ -813,7 +813,9 @@ export default function DashboardInscripciones() {
       
       {/* Header General */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 print:mb-4">
+		  
         <div>
+			          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
 			 <svg class="logo-svg" viewBox="0 0 360 242" role="img" aria-labelledby="headerLogoTitle">
  
  <defs>
