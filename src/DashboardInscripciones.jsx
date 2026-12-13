@@ -815,7 +815,7 @@ export default function DashboardInscripciones() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 print:mb-4">
         <div>
 			 <svg class="logo-svg" viewBox="0 0 360 242" role="img" aria-labelledby="headerLogoTitle">
- <title id="headerLogoTitle">CFP N° 1 - Centro de Formación Profesional N° 1</title>
+ 
  <defs>
  <!-- Trazo diagonal celeste ancho con cerdas orgánicas en ambos extremos -->
  <path id="cfp-cyan-brush" d="M 127,11 C 131,9 135,12 135,18 L 134,26 C 138,21 144,21 146,27 L 144,37 C 149,34 154,37 154,44 C 154,53 148,66 144,77 C 145,83 144,91 140,101 C 136,113 131,126 127,139 C 124,150 119,163 114,175 C 110,185 107,196 102,205 C 99,211 94,215 91,212 L 89,209 C 86,221 81,235 72,236 C 64,237 59,231 57,223 C 53,227 47,227 44,221 L 42,216 C 37,222 29,224 25,218 C 21,212 24,200 28,189 L 31,182 C 24,187 15,190 10,185 C 5,180 7,168 12,155 C 19,138 28,119 37,101 C 42,90 47,79 52,72 C 55,68 58,70 57,76 L 51,91 C 58,77 67,61 75,50 C 80,43 86,41 91,42 C 96,35 103,28 110,25 C 115,23 119,24 121,26 C 123,18 124,13 127,11 Z" />
