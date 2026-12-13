@@ -814,9 +814,27 @@ export default function DashboardInscripciones() {
       {/* Header General */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 print:mb-4">
         <div>
+			 <svg class="logo-svg" viewBox="0 0 360 242" role="img" aria-labelledby="headerLogoTitle">
+ <title id="headerLogoTitle">CFP N° 1 - Centro de Formación Profesional N° 1</title>
+ <defs>
+ <!-- Trazo diagonal celeste ancho con cerdas orgánicas en ambos extremos -->
+ <path id="cfp-cyan-brush" d="M 127,11 C 131,9 135,12 135,18 L 134,26 C 138,21 144,21 146,27 L 144,37 C 149,34 154,37 154,44 C 154,53 148,66 144,77 C 145,83 144,91 140,101 C 136,113 131,126 127,139 C 124,150 119,163 114,175 C 110,185 107,196 102,205 C 99,211 94,215 91,212 L 89,209 C 86,221 81,235 72,236 C 64,237 59,231 57,223 C 53,227 47,227 44,221 L 42,216 C 37,222 29,224 25,218 C 21,212 24,200 28,189 L 31,182 C 24,187 15,190 10,185 C 5,180 7,168 12,155 C 19,138 28,119 37,101 C 42,90 47,79 52,72 C 55,68 58,70 57,76 L 51,91 C 58,77 67,61 75,50 C 80,43 86,41 91,42 C 96,35 103,28 110,25 C 115,23 119,24 121,26 C 123,18 124,13 127,11 Z" />
+ <!-- Número 1 dorado con serifa superior e inferior -->
+ <path id="cfp-num-1" d="M 166,15 L 185,10 L 195,10 L 195,80 L 204,80 L 204,87 L 168,87 L 168,80 L 180,80 L 180,21 L 166,21 Z" />
+ <!-- Trazado vectorial exacto de las letras C F P -->
+ <path id="cfp-letters-path" d="M 127,66 L 130,66 L 131,103 L 127,103 C 124,90 119,81 112,76 C 105,71 97,69 88,69 C 77,69 68,74 61,83 C 54,93 51,107 51,126 C 51,144 55,158 62,168 C 70,178 80,183 92,183 C 101,183 109,181 115,177 C 121,173 126,167 130,159 L 133,161 C 128,171 122,178 114,183 C 106,188 96,190 86,190 C 70,190 57,184 47,173 C 38,161 33,146 33,128 C 33,110 38,94 49,82 C 59,70 72,64 88,64 C 96,64 104,66 113,70 C 117,72 120,73 121,73 C 123,73 124,72 125,71 C 126,70 126,68 127,66 Z M 141,104 L 218,104 L 219,127 L 215,127 C 214,120 212,115 209,113 C 206,110 201,109 194,109 L 169,109 L 169,151 L 188,151 C 193,151 196,150 198,148 C 200,146 202,142 203,137 L 206,137 L 206,171 L 203,171 C 202,166 201,162 199,160 C 197,157 193,156 188,156 L 169,156 L 169,192 C 169,197 170,200 172,202 C 174,203 177,204 182,204 L 185,204 L 185,207 L 141,207 L 141,204 L 144,204 C 149,204 152,203 154,201 C 155,199 156,196 156,192 L 156,119 C 156,114 155,111 153,109 C 151,108 148,107 144,107 L 141,107 Z M 245,66 L 288,66 C 302,66 312,69 319,75 C 326,81 329,89 329,99 C 329,109 325,118 318,124 C 310,131 300,134 287,134 C 282,134 277,133 273,132 L 273,169 C 273,174 274,178 276,179 C 278,181 281,182 286,182 L 289,182 L 289,185 L 245,185 L 245,182 L 248,182 C 253,182 256,181 258,179 C 259,177 260,174 260,169 L 260,81 C 260,76 259,73 257,71 C 255,70 252,69 248,69 L 245,69 Z M 273,72 L 273,126 C 277,127 281,128 284,128 C 293,128 300,125 305,120 C 310,115 312,108 312,99 C 312,90 310,83 305,78 C 300,74 293,71 284,71 C 280,71 277,71 273,72 Z" />
+ </defs>
+ <!-- Dos trazos celestes diagonales de fondo -->
+ <use href="#cfp-cyan-brush" class="logo-brush" x="0" y="0" />
+ <use href="#cfp-cyan-brush" class="logo-brush" x="199" y="0" />
+ <!-- Número 1 Superior -->
+ <use href="#cfp-num-1" class="logo-number" />
+ <!-- Letras C F P -->
+ <use href="#cfp-letters-path" class="logo-letters" />
+ </svg>
           <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
             <Users className="w-8 h-8 text-blue-600 print:hidden" />
-            <span><span className="text-blue-600 print:text-black">CFP N°1 -</span> Inscripciones 1°C - 2027</span>
+            <span><span className="text-blue-600 print:text-black">CFP N°1 -</span>Inscripciones 2027-1C</span>
           </h1>
           <div className="text-slate-500 mt-2 print:hidden flex items-center gap-3 flex-wrap">
             <span>Análisis Demográfico y de Ofertas</span>
