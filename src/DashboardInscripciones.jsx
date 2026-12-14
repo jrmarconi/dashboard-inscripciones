@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid
@@ -6,7 +6,8 @@ import {
 import { 
   Upload, Users, Filter, Search, 
   UserCheck, Trash2, Download, Printer, RefreshCw, AlertTriangle,
-  Sun, Moon, Sunset, BookOpen, Award, X, BarChart as BarChartIcon, Target
+  Sun, Moon, Sunset, BookOpen, Award, X, BarChart as BarChartIcon, Target,
+  ChevronLeft, ChevronRight, ChevronDown
 } from 'lucide-react';
 
 // ==============================================================================
@@ -285,8 +286,38 @@ export default function DashboardInscripciones() {
   const [filterEstado, setFilterEstado] = useState('Todos');
   const [filterTipoOferta, setFilterTipoOferta] = useState('Todos');
   const [filterDocente, setFilterDocente] = useState('Todos');
-  const [filterPropuesta, setFilterPropuesta] = useState('Todas');
+const [filterPropuesta, setFilterPropuesta] = useState('Todas');
   const [searchTerm, setSearchTerm] = useState('');
+  
+  // Estados para UI responsive en móviles (Bottom Sheet y carrusel de Familias)
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+  const [showAllFamiliasMobile, setShowAllFamiliasMobile] = useState(false);
+  const familiasScrollRef = useRef(null);
+
+  const scrollFamilias = (direction) => {
+    if (familiasScrollRef.current) {
+      familiasScrollRef.current.scrollBy({ left: direction * 200, behavior: 'smooth' });
+    }
+  };
+
+  // Bloquear scroll del fondo y permitir cierre con Escape cuando el Bottom Sheet está abierto
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsFilterModalOpen(false);
+    };
+    if (isFilterModalOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFilterModalOpen]);
+  
+  // Estados para mostrar gráficos completos
   
   // Estados para mostrar gráficos completos
   const [showFullActChart, setShowFullActChart] = useState(false);
@@ -629,6 +660,15 @@ export default function DashboardInscripciones() {
     filterDocente !== 'Todos' || 
     filterPropuesta !== 'Todas' || 
     searchTerm !== '';
+	
+	const activeAdvancedCount = [
+    filterTipoOferta !== 'Todos',
+    filterTurno !== 'Todos',
+    filterEstado !== 'Todos',
+    filterActividad !== 'Todas',
+    filterDocente !== 'Todos',
+    filterPropuesta !== 'Todas'
+  ].filter(Boolean).length;
 
   const clearStorage = () => {
     if (window.confirm("¿Estás seguro de borrar todos los datos locales para volver al estado de fábrica?")) {
@@ -802,8 +842,9 @@ export default function DashboardInscripciones() {
     if (textStr.includes('informática') || textStr.includes('dato') || textStr.includes('program')) return 'bg-cyan-100 text-cyan-700 border-cyan-300 ring-cyan-400 hover:bg-cyan-200 hover:border-cyan-400';
     if (textStr.includes('energía') || textStr.includes('electri')) return 'bg-amber-100 text-amber-700 border-amber-300 ring-amber-400 hover:bg-amber-200 hover:border-amber-400';
     if (textStr.includes('administración') || textStr.includes('contable') || textStr.includes('sueldo')) return 'bg-emerald-100 text-emerald-700 border-emerald-300 ring-emerald-400 hover:bg-emerald-200 hover:border-emerald-400';
-    if (textStr.includes('carpintería') || textStr.includes('mueble') || textStr.includes('madera')) return 'bg-amber-700 text-white border-amber-800 ring-amber-900 hover:bg-amber-800 hover:border-amber-900';
+if (textStr.includes('carpintería') || textStr.includes('mueble') || textStr.includes('madera')) return 'bg-amber-700 text-white border-amber-800 ring-amber-900 hover:bg-amber-800 hover:border-amber-900';
     if (textStr.includes('fotograf') || textStr.includes('imagen')) return 'bg-purple-100 text-purple-700 border-purple-300 ring-purple-400 hover:bg-purple-200 hover:border-purple-400';
+    if (textStr.includes('construcción') || textStr.includes('construccion') || textStr.includes('obra')) return 'bg-stone-200 text-stone-800 border-stone-400 ring-stone-500 hover:bg-stone-300 hover:border-stone-500';
     
     return 'bg-blue-100 text-blue-700 border-blue-300 ring-blue-400 hover:bg-blue-200 hover:border-blue-400';
   };
@@ -943,44 +984,67 @@ export default function DashboardInscripciones() {
 
       <div className="print:hidden">
 
+{/* ========================================================= */}
+        {/* SECCIÓN DE FILTROS RENOVADA (RESPONSIVE + BOTTOM SHEET)   */}
         {/* ========================================================= */}
-        {/* SECCIÓN DE FILTROS RENOVADA (ARRIBA DE LOS GRÁFICOS) */}
-        {/* ========================================================= */}
-        <Card className="p-5 mb-8 sticky top-0 z-20 shadow-md bg-white/95 backdrop-blur-sm border-t-4 border-t-blue-500">
+        <Card className="p-4 md:p-5 mb-8 md:sticky md:top-0 z-20 shadow-md bg-white/95 backdrop-blur-sm border-t-4 border-t-blue-500">
           
-          {/* Fila 1: Buscador Principal (Más Relevante) y Acciones */}
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-4">
+          {/* Fila 1: Buscador Principal y Botón de Filtros en Móvil */}
+          <div className="flex flex-col md:flex-row gap-3 md:gap-4 items-center justify-between mb-3 md:mb-4">
             
-            <div className="relative flex-1 w-full md:max-w-2xl group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Search className={`w-5 h-5 transition-colors ${searchTerm ? 'text-blue-600' : 'text-slate-400 group-focus-within:text-blue-500'}`} />
+            <div className="flex items-center gap-2 w-full md:max-w-2xl">
+              <div className="relative flex-1 group">
+                <div className="absolute inset-y-0 left-0 pl-3.5 md:pl-4 flex items-center pointer-events-none">
+                  <Search className={`w-5 h-5 transition-colors ${searchTerm ? 'text-blue-600' : 'text-slate-400 group-focus-within:text-blue-500'}`} />
+                </div>
+                <input 
+                  type="text" 
+                  placeholder="Buscar inscripto por nombre, apellido o DNI..." 
+                  className={`w-full pl-11 md:pl-12 pr-9 md:pr-10 py-2.5 md:py-3 border-2 rounded-xl text-sm md:text-base outline-none transition-all shadow-sm placeholder:text-slate-400
+                    ${searchTerm 
+                      ? 'bg-blue-50 border-blue-400 text-blue-900 focus:ring-4 focus:ring-blue-500/20' 
+                      : 'bg-slate-50 border-slate-200 hover:border-slate-300 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20'
+                    }`} 
+                  value={searchTerm} 
+                  onChange={(e) => setSearchTerm(e.target.value)} 
+                />
+                {searchTerm && (
+                  <button 
+                    type="button"
+                    onClick={() => setSearchTerm('')}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-red-500 transition-colors"
+                    title="Borrar búsqueda"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                )}
               </div>
-              <input 
-                type="text" 
-                placeholder="Buscar inscripto por nombre, apellido o DNI..." 
-                className={`w-full pl-12 pr-10 py-3 border-2 rounded-xl text-base outline-none transition-all shadow-sm placeholder:text-slate-400
-                  ${searchTerm 
-                    ? 'bg-blue-50 border-blue-400 text-blue-900 focus:ring-4 focus:ring-blue-500/20' 
-                    : 'bg-slate-50 border-slate-200 hover:border-slate-300 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20'
-                  }`} 
-                value={searchTerm} 
-                onChange={(e) => setSearchTerm(e.target.value)} 
-              />
-              {searchTerm && (
-                <button 
-                  onClick={() => setSearchTerm('')}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-red-500 transition-colors"
-                  title="Borrar búsqueda"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              )}
+
+              {/* Botón para abrir el Bottom Sheet (solo visible en móvil) */}
+              <button
+                type="button"
+                onClick={() => setIsFilterModalOpen(true)}
+                className={`md:hidden relative flex items-center justify-center gap-1.5 px-3.5 py-2.5 border-2 rounded-xl font-bold text-sm transition-all shrink-0 shadow-sm ${
+                  activeAdvancedCount > 0
+                    ? 'bg-blue-600 border-blue-600 text-white'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Filter className="w-4 h-4" />
+                <span>Filtros</span>
+                {activeAdvancedCount > 0 && (
+                  <span className="ml-0.5 bg-white text-blue-700 text-xs font-extrabold px-1.5 py-0.2 rounded-full">
+                    {activeAdvancedCount}
+                  </span>
+                )}
+              </button>
             </div>
 
             {hasActiveFilters && (
               <button 
+                type="button"
                 onClick={handleClearFilters}
-                className="flex items-center gap-2 px-4 py-3 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-sm font-bold transition-all shadow-sm whitespace-nowrap"
+                className="hidden md:flex items-center gap-2 px-4 py-3 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-sm font-bold transition-all shadow-sm whitespace-nowrap"
                 title="Restaurar todos los filtros y búsqueda"
               >
                 <Trash2 className="w-4 h-4" /> Limpiar Todo
@@ -989,38 +1053,84 @@ export default function DashboardInscripciones() {
             
           </div>
 
-          {/* Fila 2: Chips / Píldoras de Familias Profesionales */}
-          <div className="w-full mt-4 border-t border-slate-100 pt-4">
-             <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase">Filtrar por Familia Profesional</label>
-             <div className="flex flex-wrap gap-2">
-                <button 
-                   onClick={() => setFilterFamilia('Todas')}
-                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${filterFamilia === 'Todas' ? 'bg-slate-800 text-white border-slate-900 shadow-md ring-1 ring-slate-900' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:border-slate-300'}`}
+          {/* Fila 2: Chips / Píldoras de Familias Profesionales (Carrusel + Ver todas en móvil) */}
+          <div className="w-full mt-3 md:mt-4 border-t border-slate-100 pt-3 md:pt-4">
+            <div className="flex items-center justify-between mb-2 gap-2">
+              <label className="block text-xs font-semibold text-slate-500 uppercase">
+                Filtrar por Familia Profesional ({uniqueFamilias.length})
+              </label>
+              
+              {/* Controles de navegación y despliegue SOLO en móvil */}
+              <div className="flex items-center gap-1.5 md:hidden">
+                {!showAllFamiliasMobile && (
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => scrollFamilias(-1)}
+                      className="p-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 transition"
+                      aria-label="Desplazar familias a la izquierda"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollFamilias(1)}
+                      className="p-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 transition"
+                      aria-label="Desplazar familias a la derecha"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowAllFamiliasMobile(!showAllFamiliasMobile)}
+                  className="flex items-center gap-1 text-[11px] font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-2 py-1 rounded-md transition"
                 >
-                   Todas
+                  <span>{showAllFamiliasMobile ? 'Contraer' : 'Ver todas'}</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${showAllFamiliasMobile ? 'rotate-180' : ''}`} />
                 </button>
-                {uniqueFamilias.map(fam => {
-                   const colorClasses = getFamilyColor(fam);
-                   const isSelected = filterFamilia === fam;
-                   return (
-                      <button
-                         key={fam}
-                         onClick={() => setFilterFamilia(fam)}
-                         className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${
-                           isSelected 
-                             ? `${colorClasses} ring-2 shadow-md transform scale-[1.02]` 
-                             : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-slate-50'
-                         }`}
-                      >
-                         {fam}
-                      </button>
-                   );
-                })}
-             </div>
+              </div>
+            </div>
+
+            <div
+              ref={familiasScrollRef}
+              className={`gap-2 ${
+                showAllFamiliasMobile
+                  ? 'flex flex-wrap'
+                  : 'flex flex-nowrap overflow-x-auto pb-2 md:pb-0 md:flex-wrap md:overflow-visible scroll-smooth'
+              }`}
+            >
+              <button 
+                type="button"
+                onClick={() => setFilterFamilia('Todas')}
+                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${filterFamilia === 'Todas' ? 'bg-slate-800 text-white border-slate-900 shadow-md ring-1 ring-slate-900' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:border-slate-300'}`}
+              >
+                Todas
+              </button>
+              {uniqueFamilias.map(fam => {
+                const colorClasses = getFamilyColor(fam);
+                const isSelected = filterFamilia === fam;
+                return (
+                  <button
+                    type="button"
+                    key={fam}
+                    onClick={() => setFilterFamilia(fam)}
+                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                      isSelected 
+                        ? `${colorClasses} ring-2 shadow-md transform scale-[1.02]` 
+                        : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    {fam}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Fila 3: Selectores Secundarios */}
-          <div className="flex flex-col md:flex-row gap-3 items-center flex-wrap pt-4 mt-2 border-t border-slate-100">
+          {/* Fila 3: Selectores Secundarios (Visible en escritorio; en móvil se abre vía Bottom Sheet) */}
+          <div className="hidden md:flex md:flex-row gap-3 items-center flex-wrap pt-4 mt-2 border-t border-slate-100">
             <div className="flex items-center gap-2 text-slate-500 shrink-0 mr-2">
               <Filter className="w-4 h-4" />
               <span className="font-bold text-sm uppercase tracking-wider">Filtros Avanzados:</span>
@@ -1430,7 +1540,190 @@ export default function DashboardInscripciones() {
         </div>
       </Card>
       
-      <div className="mt-4 text-center text-xs text-slate-400 print:hidden">Sistema v1.21 - Matriz Unificada con Filtro de Familia</div>
+ <div className="mt-4 text-center text-xs text-slate-400 print:hidden">Sistema v1.22 - Matriz Unificada + Filtros Responsive (Bottom Sheet)</div>
+
+      {/* ========================================================= */}
+      {/* BOTTOM SHEET DE FILTROS AVANZADOS (SOLO MÓVIL)            */}
+      {/* ========================================================= */}
+      {isFilterModalOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex flex-col justify-end print:hidden">
+          
+          {/* Fondo oscuro semitransparente (cierra el modal al tocar afuera) */}
+          <div 
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+            onClick={() => setIsFilterModalOpen(false)}
+          />
+
+          {/* Panel inferior deslizable */}
+          <div className="relative bg-white rounded-t-2xl shadow-2xl w-full max-h-[85vh] flex flex-col z-10">
+            
+            {/* Manija visual superior (pill handle) */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-12 h-1.5 bg-slate-300 rounded-full" />
+            </div>
+
+            {/* Encabezado del Modal */}
+            <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <Filter className="w-5 h-5 text-blue-600" />
+                <h3 className="font-bold text-slate-800 text-lg">Filtros Avanzados</h3>
+                {activeAdvancedCount > 0 && (
+                  <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">
+                    {activeAdvancedCount} activos
+                  </span>
+                )}
+              </div>
+              <button 
+                type="button"
+                onClick={() => setIsFilterModalOpen(false)}
+                className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors"
+                aria-label="Cerrar filtros"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Cuerpo con scroll interno */}
+            <div className="p-5 overflow-y-auto space-y-4">
+              
+              {/* Chips de Familia Profesional completos dentro del modal */}
+              <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase mb-2">Familia Profesional</label>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setFilterFamilia('Todas')}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${filterFamilia === 'Todas' ? 'bg-slate-800 text-white border-slate-900 shadow-sm' : 'bg-slate-100 text-slate-600 border-slate-200'}`}
+                  >
+                    Todas
+                  </button>
+                  {uniqueFamilias.map(fam => {
+                    const colorClasses = getFamilyColor(fam);
+                    const isSelected = filterFamilia === fam;
+                    return (
+                      <button
+                        type="button"
+                        key={fam}
+                        onClick={() => setFilterFamilia(fam)}
+                        className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                          isSelected
+                            ? `${colorClasses} ring-2 shadow-sm`
+                            : 'bg-white border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {fam}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-4">
+                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Tipo de Oferta</label>
+                <select 
+                  value={filterTipoOferta} 
+                  onChange={(e) => setFilterTipoOferta(e.target.value)} 
+                  className={`w-full px-3 py-2.5 border rounded-xl text-sm outline-none ${filterTipoOferta !== 'Todos' ? 'bg-purple-50 border-purple-300 text-purple-800 font-semibold' : 'bg-slate-50 border-slate-200'}`}
+                >
+                  <option value="Todos">Todas las ofertas</option>
+                  <option value="Capacitación Laboral">Capacitación Laboral</option>
+                  <option value="Curso">Curso</option>
+                  <option value="Trayecto">Trayecto</option>
+                  <option value="Microcredencial">Microcredencial</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Turno</label>
+                  <select 
+                    value={filterTurno} 
+                    onChange={(e) => setFilterTurno(e.target.value)} 
+                    className={`w-full px-3 py-2.5 border rounded-xl text-sm outline-none ${filterTurno !== 'Todos' ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold' : 'bg-slate-50 border-slate-200'}`}
+                  >
+                    <option value="Todos">Todos</option>
+                    <option value="TM">Mañana</option>
+                    <option value="TT">Tarde</option>
+                    <option value="TN">Noche</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Estado</label>
+                  <select 
+                    value={filterEstado} 
+                    onChange={(e) => setFilterEstado(e.target.value)} 
+                    className={`w-full px-3 py-2.5 border rounded-xl text-sm outline-none ${filterEstado !== 'Todos' ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-semibold' : 'bg-slate-50 border-slate-200'}`}
+                  >
+                    <option value="Todos">Todos</option>
+                    {uniqueEstados.map(est => <option key={est} value={est}>{est}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Actividad</label>
+                <select 
+                  value={filterActividad} 
+                  onChange={(e) => setFilterActividad(e.target.value)} 
+                  className={`w-full px-3 py-2.5 border rounded-xl text-sm outline-none ${filterActividad !== 'Todas' ? 'bg-indigo-50 border-indigo-300 text-indigo-800 font-semibold' : 'bg-slate-50 border-slate-200'}`}
+                >
+                  <option value="Todas">Todas las actividades</option>
+                  {uniqueActivities.map(act => <option key={act} value={act}>{act}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Docente</label>
+                <select 
+                  value={filterDocente} 
+                  onChange={(e) => setFilterDocente(e.target.value)} 
+                  className={`w-full px-3 py-2.5 border rounded-xl text-sm outline-none ${filterDocente !== 'Todos' ? 'bg-cyan-50 border-cyan-300 text-cyan-800 font-semibold' : 'bg-slate-50 border-slate-200'}`}
+                >
+                  <option value="Todos">Todos los docentes</option>
+                  {uniqueDocentes.map(doc => <option key={doc} value={doc}>{doc}</option>)}
+                  <option value="Sin Asignar">Sin Asignar</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Propuesta Formativa</label>
+                <select 
+                  value={filterPropuesta} 
+                  onChange={(e) => setFilterPropuesta(e.target.value)} 
+                  className={`w-full px-3 py-2.5 border rounded-xl text-sm outline-none ${filterPropuesta !== 'Todas' ? 'bg-fuchsia-50 border-fuchsia-300 text-fuchsia-800 font-semibold' : 'bg-slate-50 border-slate-200'}`}
+                >
+                  <option value="Todas">Todas las propuestas</option>
+                  {uniquePropuestas.map(prop => <option key={prop} value={prop}>{prop}</option>)}
+                  <option value="Sin Propuesta">Sin Propuesta</option>
+                </select>
+              </div>
+
+            </div>
+
+            {/* Footer fijo con acciones */}
+            <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center gap-3">
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="flex items-center justify-center gap-1.5 px-4 py-3 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-sm font-bold transition-colors"
+                >
+                  <Trash2 className="w-4 h-4" /> Limpiar
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsFilterModalOpen(false)}
+                className="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold shadow-md transition-colors text-center"
+              >
+                Ver {filteredData.length} resultados
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
     </div>
   );
 }
