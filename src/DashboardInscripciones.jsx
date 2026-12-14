@@ -123,17 +123,7 @@ CFP N° 1 - Río Cuarto - 1993 - 02-TT;INFORMÁTICA;INFORMÁTICA BÁSICA;Curso;T
 CFP N° 1 - Río Cuarto - 1993 - 03-TN;ENERGÍA;Electricista en Inmuebles;Trayecto;FALSE;Proyecto de Instalaciones Eléctricas;Noche;10/06/2027;8/07/2027;Lunes: 19:00:00 - 22:10:00 | Martes: 19:00:00 - 22:10:00 | Miercoles: 19:00:00 - 22:10:00 | Jueves: 19:00:00 - 22:10:00 | Viernes: 19:00:00 - 22:10:00;LUTZ, FEDERICO ARIEL
 CFP N° 1 - Río Cuarto - 1993 - 01-TN;MECÁNICA;Mecánico Sistemas de Suspensión y Dirección;Trayecto;FALSE;Tren de tracción Delantero / Trasero;Noche;9/03/2027;29/04/2027;Lunes: 18:55:00 - 22:10:00 | Martes: 18:55:00 - 22:10:00 | Miercoles: 18:55:00 - 22:10:00 | Jueves: 18:55:00 - 22:10:00 | Viernes: 18:55:00 - 22:10:00;RIVERO, JULIAN MATIAS
 CFP N° 1 - Río Cuarto - 1993 - 03-TN;MECÁNICA;Mecánico/a de Sistemas de encendido y alimentación (2026);Trayecto;FALSE;Gestión de servicio;Noche;6/04/2027;15/06/2027;Martes: 19:00:00 - 22:10:00;GUERETA, WALTER
-CFP N° 1-Av PEDRO DE MENDOZA 1777-01;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;TRUE;Elementos visuales;Noche;17/03/2027;12/05/2027;Miercoles: 19:00:00 - 22:10:00;ALVAREZ, LEONARDO
-CFP N° 1-Av PEDRO DE MENDOZA 1777-05;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Relaciones Laborales y Orientación Profesional;Noche;26/04/2027;14/06/2027;Lunes: 19:00:00 - 22:10:00;Pazo, Luciana
-CFP N° 1-Av PEDRO DE MENDOZA 1777-05;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Procesamiento de Imagen Fotográfica;Noche;23/04/2027;17/06/2027;Jueves: 19:00:00 - 22:10:00 | Viernes: 19:00:00 - 22:10:00;MORANA, Pablo Andres
-CFP N° 1-Av PEDRO DE MENDOZA 1777-02;IMAGEN / SONIDO;Camarógrafo/a | Creador/a de contenidos digitales | Editor Audiovisual | Fotógrafo/a;Trayecto;TRUE;Elementos visuales;Noche;15/03/2027;3/05/2027;Lunes: 19:00:00 - 22:10:00;AGUSTI, JUAN
-CFP N° 1 - Río Cuarto - 1993 - 01-TN;CARPINTERÍA;CARPINTERO DE BANCO;Curso;TRUE;CARPINTERO DE BANCO;Noche;8/03/2027;5/11/2027;Lunes: 19:00:00 - 22:10:00 | Miercoles: 19:00:00 - 22:10:00 | Viernes: 19:00:00 - 22:10:00;CONTERNO, NESTOR EDUARDO
-CFP N° 1-Av PEDRO DE MENDOZA 1777-01;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Composición;Noche;19/05/2027;22/09/2027;Miercoles: 19:00:00 - 22:10:00;ALVAREZ, LEONARDO
-CFP N° 1-Av PEDRO DE MENDOZA 1777-01;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Cámara y Parámetros de Toma y Exposición;Noche;30/03/2027;27/09/2027;Lunes: 19:00:00 - 22:10:00 | Martes: 19:00:00 - 22:10:00;MORALES, FRANCO OSCAR
-CFP N° 1-Av PEDRO DE MENDOZA 1777-02;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Composición;Noche;10/05/2027;20/09/2027;Lunes: 19:00:00 - 22:10:00;AGUSTI, JUAN
-CFP N° 1-Av PEDRO DE MENDOZA 1777-02;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Cámara y Parámetros de Toma y Exposición;Noche;30/03/2027;21/09/2027;Martes: 19:00:00 - 22:10:00 | Jueves: 19:00:00 - 22:10:00;Vignale, Leonardo Fabian
-CFP N° 1-Av PEDRO DE MENDOZA 1777-03;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Iluminación Fotográfica;Noche;30/03/2027;7/12/2027;Martes: 19:00:00 - 22:10:00;GENISE, Maria Eva
-CFP N° 1-Av PEDRO DE MENDOZA 1777-03;IMAGEN / SONIDO;Fotógrafo/a;Trayecto;FALSE;Realización Fotográfica;Noche;8/04/2027;11/11/2027;Jueves: 19:00:00 - 21:35:00 | Viernes: 19:00:00 - 21:35:00;SANTITI, CAYETANO`;
+CFP N° 1 - Río Cuarto - 1993 - 01-TN;CARPINTERÍA;CARPINTERO DE BANCO;Curso;TRUE;CARPINTERO DE BANCO;Noche;8/03/2027;5/11/2027;Lunes: 19:00:00 - 22:10:00 | Miercoles: 19:00:00 - 22:10:00 | Viernes: 19:00:00 - 22:10:00;CONTERNO, NESTOR EDUARDO`;
 
 // ==============================================================================
 // 2. BASE DE INSCRIPCIONES PREDEFINIDA
